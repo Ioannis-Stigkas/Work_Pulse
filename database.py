@@ -29,3 +29,11 @@ def add_employee(firstname, lastname, age, employee_id, jobtitle):
 def view_employees():
     cursor.execute("SELECT * FROM employees")
     return cursor.fetchall()
+
+def employee_id_exists(employee_id):
+    cursor.execute(
+        "SELECT * FROM employees WHERE employee_id = ?",
+        (employee_id,)
+    )
+
+    return cursor.fetchone() is not None

@@ -1,5 +1,5 @@
 
-from database import add_employee, view_employees
+from database import add_employee, view_employees, employee_id_exists
 employees = []
 
 while True:
@@ -43,16 +43,11 @@ while True:
         while True:
             employee_id = input("Enter employee ID: ").strip()
 
-            if not employee_id.isdigit():
+            if not len(employee_id) == 2 or not employee_id.isdigit():
                 print("Please enter a valid employee ID!")
                 continue
 
-            duplicate = False
-
-            for employee in employees:
-                if employee[3] == employee_id:
-                    duplicate = True
-                    break
+            duplicate = employee_id_exists(employee_id)
 
             if duplicate:
                 print("Employee ID already exists! Please enter another ID!")
@@ -75,16 +70,10 @@ while True:
         if len(employees) == 0:
             print("No employees found!")
         else:
-            print("First Name\tLast Name\tAge\tEmployee ID\tJob Title")
+            print(f"{'First Name':<15}{'Last Name':<15}{'Age':<10}{'Employee ID':<15}{'Job Title':<15}")
 
-            for employee in employees:
-                print(
-                    employee[1], "\t",
-                    employee[2], "\t",
-                    employee[3], "\t",
-                    employee[4], "\t",
-                    employee[5]
-                )
+        for employee in employees:
+            print(f"{employee[1]:<15}{employee[2]:<15}{employee[3]:<10}{employee[4]:<15}{employee[5]:<15}")
 
     elif choice == '3':
         print("See you next time! Shutting down the program!")
