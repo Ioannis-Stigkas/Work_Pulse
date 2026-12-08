@@ -37,6 +37,14 @@ def search_employee_where(employee_id):
     )
     return cursor.fetchone()
 
+def update_employee(employee_id, firstname, lastname, age, jobtitle):
+    cursor.execute("""
+UPDATE employees
+SET firstname = ?, lastname = ?, age = ?, jobtitle = ?
+WHERE employee_id = ?
+""", (firstname, lastname, age, jobtitle, employee_id))
+    connection.commit()
+
 def employee_id_exists(employee_id):
     cursor.execute(
         "SELECT * FROM employees WHERE employee_id = ?",
@@ -44,3 +52,4 @@ def employee_id_exists(employee_id):
     )
 
     return cursor.fetchone() is not None
+

@@ -1,5 +1,6 @@
 
-from database import add_employee, search_employee_where, view_employees, employee_id_exists
+from database import add_employee, search_employee_where, view_employees, employee_id_exists, update_employee
+
 employees = []
 
 while True:
@@ -9,7 +10,8 @@ while True:
     print("choice 1: Add employee")
     print("choice 2: View employee List")
     print("choice 3: Search employee by ID")
-    print("choice 4: Exit")
+    print("choice 4: Edit employee by ID")
+    print("choice 5: Exit")
 
     choice = input("Enter your Choice: ")
 
@@ -73,25 +75,62 @@ while True:
         else:
             print(f"{'First Name':<15}{'Last Name':<15}{'Age':<10}{'Employee ID':<15}{'Job Title':<15}")
 
-        for employee in employees:
-            print(f"{employee[1]:<15}{employee[2]:<15}{employee[3]:<10}{employee[4]:<15}{employee[5]:<15}")
+            for employee in employees:
+                print(f"{employee[1]:<15}{employee[2]:<15}{employee[3]:<10}{employee[4]:<15}{employee[5]:<15}")
 
     elif choice == '3':
         employee_id = input("Enter employee ID to search: ").strip()
+
         if employee_id.isdigit() and len(employee_id) == 2:
             employee = search_employee_where(employee_id)
+
             if employee:
                 print(f"Employee found: {employee[1]} {employee[2]}, Age: {employee[3]}, Job Title: {employee[5]}")
             else:
                 print("Employee not found!")
         else:
             print("Please enter a valid employee ID!")
-        
-        
+
     elif choice == '4':
+        employee_id = input("Enter employee ID to edit: ").strip()
+
+        if employee_id.isdigit() and len(employee_id) == 2:
+            employee = search_employee_where(employee_id)
+
+            if employee:
+                print(f"Editing Employee: {employee[1]} {employee[2]}, Age: {employee[3]}, Job Title: {employee[5]}")
+
+                firstname = input("Enter new first name (leave blank to keep current): ").strip()
+                lastname = input("Enter new last name (leave blank to keep current): ").strip()
+                age_input = input("Enter new age (leave blank to keep current): ").strip()
+                jobtitle = input("Enter new job title (leave blank to keep current): ").strip()
+
+                firstname = firstname if firstname else employee[1]
+                lastname = lastname if lastname else employee[2]
+
+                if age_input.isdigit() and 18 <= int(age_input) <= 100:
+                    age = int(age_input)
+                else:
+                    age = employee[3]
+
+                    if age_input != "":
+                        print("Invalid age! Keeping current age.")
+
+                jobtitle = jobtitle if jobtitle else employee[5]
+
+                update_employee(employee_id, firstname, lastname, age, jobtitle)
+
+                print("Employee updated successfully!")
+
+            else:
+                print("Employee not found!")
+
+        else:
+            print("Please enter a valid employee ID!")
+
+    elif choice == '5':
         print("See you next time! Shutting down the program!")
         break
 
-    
     else:
         print("Invalid choice! Please select a valid choice!")
