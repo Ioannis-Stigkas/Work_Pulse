@@ -19,6 +19,8 @@ The project focuses on providing a simple and organized way to manage employee r
 - Validate employee information
 - Check for duplicate employee IDs
 - Store employee records in an SQLite database
+- Search employees by ID
+- Edit employee information
 
 ## Future Improvements
 - Graphical User Interface (GUI)
