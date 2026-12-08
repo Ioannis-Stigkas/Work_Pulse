@@ -30,6 +30,13 @@ def view_employees():
     cursor.execute("SELECT * FROM employees")
     return cursor.fetchall()
 
+def search_employee_where(employee_id):
+    cursor.execute(
+        "Select * FROM employees WHERE employee_id = ?",
+        (employee_id,)
+    )
+    return cursor.fetchone()
+
 def employee_id_exists(employee_id):
     cursor.execute(
         "SELECT * FROM employees WHERE employee_id = ?",
