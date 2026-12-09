@@ -17,6 +17,17 @@ CREATE TABLE IF NOT EXISTS employees (
 
 connection.commit()
 
+cursor.execute("PRAGMA table_info(employees)")
+columns = [column[1] for column in cursor.fetchall()]
+
+if "is_active" not in columns:
+    cursor.execute("""
+    ALTER TABLE employees
+    ADD COLUMN is_active INTEGER NOT NULL DEFAULT 1
+    """)
+
+connection.commit()
+
 
 def add_employee(firstname, lastname, age, employee_id, jobtitle):
     cursor.execute("""
@@ -27,12 +38,25 @@ def add_employee(firstname, lastname, age, employee_id, jobtitle):
 
 
 def view_employees():
-    cursor.execute("SELECT * FROM employees")
+    cursor.execute("SELECT * FROM employees WHERE is_active = 1")
     return cursor.fetchall()
+
+def view_inactive_employees():
+    cursor.execute("SELECT * FROM employees WHERE is_active = 0")
+    return cursor.fetchall()
+
+def reactivate_employee(employee_id):
+    cursor.execute("""
+    UPDATE employees
+    SET is_active = 1
+    WHERE employee_id = ?
+    """, (employee_id,))
+
+    connection.commit()
 
 def search_employee_where(employee_id):
     cursor.execute(
-        "Select * FROM employees WHERE employee_id = ?",
+        "Select * FROM employees WHERE employee_id = ? AND is_active = 1",
         (employee_id,)
     )
     return cursor.fetchone()
@@ -52,4 +76,13 @@ def employee_id_exists(employee_id):
     )
 
     return cursor.fetchone() is not None
+
+def deactivate_employee(employee_id):
+    cursor.execute("""
+    UPDATE employees
+    SET is_active = 0
+    WHERE employee_id = ?
+    """, (employee_id,))
+
+    connection.commit()
 
