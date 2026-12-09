@@ -21,6 +21,9 @@ The project focuses on providing a simple and organized way to manage employee r
 - Store employee records in an SQLite database
 - Search employees by ID
 - Edit employee information
+- Deactivate employees
+- View inactive employees
+- Reactivate employees
 
 ## Future Improvements
 - Graphical User Interface (GUI)
